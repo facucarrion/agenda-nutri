@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BRAND_NAME } from "@/lib/brand";
 import { CONTACT_EMAIL, PILOT_WHATSAPP_HREF } from "@/lib/legal";
+import { HashLink } from "./hash-link";
 import { PilotWhatsappLink } from "./pilot-whatsapp-link";
 
 // Pieces shared by the home page and /funciones: nav, closing call to
@@ -40,9 +41,9 @@ export function SiteNav() {
         <Link href="/funciones" className={navLink}>
           Funciones
         </Link>
-        <Link href="/#planes" className={navLink}>
+        <HashLink href="/#planes" className={navLink}>
           Planes
-        </Link>
+        </HashLink>
         <Link
           href="/login"
           className={`rounded-full border border-cream/50 px-[22px] py-2.5 text-[16px] font-semibold leading-6 text-cream transition-colors hover:border-cream hover:bg-cream/10 ${focus}`}
@@ -142,7 +143,15 @@ export function SiteFooter() {
               {col.title.toUpperCase()}
             </p>
             {col.links.map((l) =>
-              l.href.startsWith("/") ? (
+              l.href.startsWith("/#") ? (
+                <HashLink
+                  key={l.label}
+                  href={l.href as `/#${string}`}
+                  className={`self-start rounded transition-colors hover:text-cream ${focus}`}
+                >
+                  {l.label}
+                </HashLink>
+              ) : l.href.startsWith("/") ? (
                 <Link key={l.label} href={l.href} className={`self-start rounded transition-colors hover:text-cream ${focus}`}>
                   {l.label}
                 </Link>

@@ -18,7 +18,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${inter.variable} h-full antialiased`}>
+    <html
+      lang="es"
+      className={`${inter.variable} h-full antialiased`}
+      // Smooth scrolling is on (globals.css), but Next keeps page-to-page
+      // navigation instant instead of scrolling smoothly to the top.
+      data-scroll-behavior="smooth"
+    >
       <body className="min-h-full flex flex-col font-sans">{children}</body>
     </html>
   );
