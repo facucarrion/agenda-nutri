@@ -52,6 +52,10 @@ body {
   --color-mint-soft: #e3efe8;
   --color-tangerine: #f28c38;
   --color-tangerine-ink: #b85a0c;
+
+  /* Full HD monitors: a 1920px screen has ~1905px of usable width once the
+     scrollbar is drawn, so the breakpoint sits a bit below 1920. */
+  --breakpoint-3xl: 112.5rem;
 }
 
 /* Plan cards: on hover the card lifts a little, a glow lights up behind it

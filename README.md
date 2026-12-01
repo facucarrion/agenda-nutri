@@ -185,7 +185,8 @@ La app maneja datos personales y de salud, sujetos a la **Ley 25.326** de Protec
 
 ## 🤝 Cómo trabajamos
 
-- Una rama por cambio (`feature/…`, `fix/…`, `chore/…`) y PR a `main`. Merge con **squash**.
+- `main` es **producción** y `dev` es donde se trabaja. Una rama por cambio (`feature/…`, `fix/…`, `chore/…`) que sale de `dev` y vuelve a `dev` con PR y merge **squash**.
+- Para publicar se abre un PR de `dev` a `main`, con merge commit (sin squash).
 - Commits chicos, en inglés y en imperativo. Código en inglés; documentación y textos de la interfaz en español rioplatense.
 - Las reglas completas están en [`CLAUDE.md`](CLAUDE.md).
 
