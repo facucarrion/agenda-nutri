@@ -39,11 +39,15 @@ npm run lint    # ESLint
 
 ## Flujo de trabajo (git)
 
-- `main` está protegida: no se pushea directo ni se puede borrar o forzar.
-- Una rama por feature: `feature/<nombre-corto>` (también `fix/...`, `chore/...`).
-- PR hacia `main`; la revisión del otro integrante es recomendada pero no obligatoria. Merge con squash.
+- **Dos ramas largas**: `main` es **producción** (lo que ven las clientas) y `dev` es la rama de integración donde se trabaja. Ninguna se borra ni se fuerza.
+- `main` está protegida: no se pushea directo. Solo recibe PRs desde `dev`.
+- Todo el trabajo sale de `dev` y vuelve a `dev`: una rama por feature, `feature/<nombre-corto>` (también `fix/...`, `chore/...`), PR **hacia `dev`**. Nunca se abre un PR de una feature directo a `main`.
+- Features hacia `dev`: merge con **squash**. La revisión del otro integrante es recomendada pero no obligatoria.
+- Para publicar: PR de **`dev` hacia `main`**, con merge commit (**no squash**, para que las dos ramas no se separen). Lo mergea quien administra la cuenta de Vercel, porque en el plan gratuito un deploy disparado por el commit de otra persona queda bloqueado.
+- Después de publicar, `dev` se actualiza con `main` si hizo falta (por ejemplo, tras un arreglo urgente que fue directo a `main`).
 - Commits chicos y en inglés, en imperativo (`add availability form`).
-- Antes de abrir el PR: `npm run lint` y `npm run build` sin errores.
+- Antes de abrir cualquier PR: `npm run lint` y `npm run build` sin errores.
+- **Una sola base de Supabase** sirve a `dev` y a producción: una migración se aplica al probarla, antes de que el código llegue a `main`. Escribirlas siempre compatibles con el código que hoy corre en producción (agregar columnas, no renombrar ni borrar de un tirón).
 
 ## Documentos
 
