@@ -10,8 +10,8 @@ import { PilotWhatsappLink } from "./pilot-whatsapp-link";
 export const focus =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tangerine/70 focus-visible:ring-offset-2 focus-visible:ring-offset-forest";
 
-export const btnPrimary = `inline-flex items-center justify-center rounded-full bg-tangerine px-7 py-3.5 text-[16px] font-semibold leading-6 text-forest transition-colors hover:bg-[#f59d55] ${focus}`;
-export const btnGhost = `inline-flex items-center justify-center rounded-full border border-cream/50 px-7 py-3.5 text-[16px] font-semibold leading-6 text-cream transition-colors hover:border-cream hover:bg-cream/10 ${focus}`;
+export const btnPrimary = `inline-flex items-center justify-center rounded-full bg-tangerine px-7 py-3.5 text-[16px] font-semibold leading-6 text-forest transition-colors hover:bg-[#f59d55] 3xl:px-9 3xl:py-4 3xl:text-[18px] ${focus}`;
+export const btnGhost = `inline-flex items-center justify-center rounded-full border border-cream/50 px-7 py-3.5 text-[16px] font-semibold leading-6 text-cream transition-colors hover:border-cream hover:bg-cream/10 3xl:px-9 3xl:py-4 3xl:text-[18px] ${focus}`;
 
 export function Logo({ size }: { size: number }) {
   return (
@@ -29,7 +29,7 @@ const navLink = `hidden rounded text-[15px] font-medium text-sage-light transiti
 
 export function SiteNav() {
   return (
-    <nav className="mx-auto flex w-full max-w-[1120px] items-center justify-between gap-4 px-4 py-6 sm:px-8 xl:px-0">
+    <nav className="mx-auto flex w-full max-w-[1120px] items-center justify-between gap-4 px-4 py-6 sm:px-8 xl:px-0 3xl:max-w-[1440px]">
       <Link href="/" className={`flex items-center gap-3 rounded-lg ${focus}`}>
         <Logo size={40} />
         <span className="text-[20px] font-bold tracking-[-0.005em] text-cream sm:text-[22px]">
@@ -123,7 +123,7 @@ const FOOTER_COLUMNS: { title: string; links: { label: string; href: string }[] 
 export function SiteFooter() {
   return (
     <footer className="bg-forest-night text-moss">
-      <div className="mx-auto grid w-full max-w-[1120px] gap-10 px-4 pb-12 pt-16 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.6fr_1fr_1fr_1.2fr] xl:px-0">
+      <div className="mx-auto grid w-full max-w-[1120px] gap-10 px-4 pb-12 pt-16 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.6fr_1fr_1fr_1.2fr] xl:px-0 3xl:max-w-[1440px]">
         <div className="flex flex-col gap-4">
           <Link href="/" className={`flex items-center gap-3 self-start rounded-lg ${focus}`}>
             <Logo size={36} />
@@ -160,7 +160,7 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="border-t border-cream/10">
-        <p className="mx-auto w-full max-w-[1120px] px-4 py-6 text-[13px] sm:px-8 xl:px-0">
+        <p className="mx-auto w-full max-w-[1120px] px-4 py-6 text-[13px] sm:px-8 xl:px-0 3xl:max-w-[1440px]">
           © 2026 {BRAND_NAME}
         </p>
       </div>

@@ -83,7 +83,7 @@ export default function Home() {
       {/* Hero */}
       {/* Hero, Planes and the closing CTA read as one continuous green panel:
           square edges, no gaps, and gradients where the photos darken it. */}
-      <header className="grain relative isolate z-10 flex min-h-svh flex-col overflow-x-clip bg-forest lg:block lg:min-h-[min(calc(56.25vw-80px),100svh)]">
+      <header className="grain relative isolate z-10 flex min-h-svh flex-col overflow-x-clip bg-forest lg:block lg:min-h-[min(calc(56.25vw-80px),100svh)] 3xl:flex">
         {/* The photo runs 80px past the bottom of the hero, over the top of
             Planes, and fades out in its last 32px: there is no hard edge
             where the two sections meet. Below the fruits the photo has a
@@ -119,16 +119,19 @@ export default function Home() {
 
         <SiteNav />
 
-        <div className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col justify-center px-4 pb-24 pt-8 sm:px-8 sm:pt-[88px] lg:block lg:min-h-[726px] lg:flex-none lg:pb-0 xl:px-0">
-          <div className="hero-in flex max-w-[780px] flex-col gap-7">
-            <h1 className="text-[40px] font-bold leading-[1.1] tracking-[-0.02em] text-cream sm:text-[52px] lg:text-[60px]">
+        {/* On Full HD and wider the text is centered in the free space under
+            the nav and set larger, so it does not sit in the top-left corner
+            of a very big green area. */}
+        <div className="mx-auto flex w-full max-w-[1120px] flex-1 flex-col justify-center px-4 pb-24 pt-8 sm:px-8 sm:pt-[88px] lg:block lg:min-h-[726px] lg:flex-none lg:pb-0 xl:px-0 3xl:flex 3xl:max-w-[1440px] 3xl:flex-1 3xl:flex-col 3xl:justify-center 3xl:min-h-0 3xl:pb-24 3xl:pt-0">
+          <div className="hero-in flex max-w-[780px] flex-col gap-7 3xl:max-w-[1000px] 3xl:gap-9">
+            <h1 className="text-[40px] font-bold leading-[1.1] tracking-[-0.02em] text-cream sm:text-[52px] lg:text-[60px] 3xl:text-[72px]">
               Tus turnos en un solo lugar,
               <br className="hidden sm:block" />{" "}
               <Accent>
                 <span className="text-tangerine">sin idas y vueltas.</span>
               </Accent>
             </h1>
-            <p className="max-w-[560px] text-[18px] leading-[30px] text-sage sm:text-[20px] sm:leading-8">
+            <p className="max-w-[560px] text-[18px] leading-[30px] text-sage sm:text-[20px] sm:leading-8 3xl:max-w-[680px] 3xl:text-[24px] 3xl:leading-10">
               Compartí tu link de reserva, mirá tu agenda del día y dejá que los
               recordatorios hagan el resto.
             </p>
@@ -138,7 +141,7 @@ export default function Home() {
                 Ingresar
               </Link>
             </div>
-            <p className="max-w-[660px] text-[14px] leading-[22px] text-moss">
+            <p className="max-w-[660px] text-[14px] leading-[22px] text-moss 3xl:max-w-[760px] 3xl:text-[16px] 3xl:leading-6">
               Durante el piloto, el registro es con código de invitación. ¿Ya
               tenés uno?{" "}
               <Link
