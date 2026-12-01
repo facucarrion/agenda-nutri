@@ -141,6 +141,13 @@ export default function Home() {
                 Ingresar
               </Link>
             </div>
+            {/* On phones the nav hides Funciones, so the hero links to it. */}
+            <Link
+              href="/funciones"
+              className={`-mt-2 self-start rounded text-[16px] font-semibold leading-6 text-tangerine underline-offset-4 hover:underline sm:hidden ${focus}`}
+            >
+              Ver todas las funciones <span aria-hidden>→</span>
+            </Link>
             <p className="max-w-[660px] text-[14px] leading-[22px] text-moss 3xl:max-w-[760px] 3xl:text-[16px] 3xl:leading-6">
               Durante el piloto, el registro es con código de invitación. ¿Ya
               tenés uno?{" "}
@@ -186,6 +193,9 @@ export default function Home() {
               en modo lectura hasta que actives tu cuenta; tus datos no se borran.
               Durante el piloto, el acceso es con código de invitación.
             </p>
+            <Link href="/funciones" className={`reveal mt-4 sm:mt-0 ${btnGhost}`}>
+              Ver todas las funciones
+            </Link>
           </div>
         </section>
 
