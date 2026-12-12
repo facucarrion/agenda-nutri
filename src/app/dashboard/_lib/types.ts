@@ -19,7 +19,7 @@ export type DashboardAppointment = {
   starts_at: string; // UTC ISO
   ends_at: string; // UTC ISO
   status: AppointmentStatus;
-  source: "manual" | "public";
+  source: "manual" | "public" | "whatsapp";
   modality: Modality | null; // null: booked before modality existed
   notes: string | null;
   patient_id: string;

@@ -358,6 +358,68 @@ export type Database = {
           },
         ]
       }
+      whatsapp_numbers: {
+        Row: {
+          created_at: string
+          display_number: string | null
+          nutritionist_id: string
+          phone_number_id: string
+        }
+        Insert: {
+          created_at?: string
+          display_number?: string | null
+          nutritionist_id: string
+          phone_number_id: string
+        }
+        Update: {
+          created_at?: string
+          display_number?: string | null
+          nutritionist_id?: string
+          phone_number_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "whatsapp_numbers_nutritionist_id_fkey"
+            columns: ["nutritionist_id"]
+            isOneToOne: true
+            referencedRelation: "nutritionists"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      whatsapp_processed_messages: {
+        Row: { message_id: string; processed_at: string }
+        Insert: { message_id: string; processed_at?: string }
+        Update: { message_id?: string; processed_at?: string }
+        Relationships: []
+      }
+      whatsapp_sessions: {
+        Row: {
+          data: Json
+          expires_at: string
+          nutritionist_id: string
+          step: string
+          updated_at: string
+          wa_id: string
+        }
+        Insert: {
+          data?: Json
+          expires_at: string
+          nutritionist_id: string
+          step: string
+          updated_at?: string
+          wa_id: string
+        }
+        Update: {
+          data?: Json
+          expires_at?: string
+          nutritionist_id?: string
+          step?: string
+          updated_at?: string
+          wa_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -380,7 +442,7 @@ export type Database = {
     }
     Enums: {
       appointment_modality: "in_person" | "virtual"
-      appointment_source: "manual" | "public"
+      appointment_source: "manual" | "public" | "whatsapp"
       appointment_status:
         | "pending"
         | "confirmed"
@@ -411,7 +473,7 @@ export const Constants = {
   public: {
     Enums: {
       appointment_modality: ["in_person", "virtual"],
-      appointment_source: ["manual", "public"],
+      appointment_source: ["manual", "public", "whatsapp"],
       appointment_status: [
         "pending",
         "confirmed",
