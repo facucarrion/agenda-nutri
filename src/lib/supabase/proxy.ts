@@ -17,6 +17,7 @@ const PUBLIC_PATHS = [
   "/terminos",
   "/api/public",
   "/api/cron", // authenticated with CRON_SECRET inside the route
+  "/api/whatsapp", // Meta webhook, checked with the app secret signature
   "/robots.txt", // crawlers must get the file, not a redirect to /login
   "/sitemap.xml",
 ];
